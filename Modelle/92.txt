@@ -1,0 +1,24 @@
+Laser-Laengen:
+185.73
+320.93
+412.27
+Laengen:
+103.78
+201.73
+219.79
+284.89
+304.93
+412.27
+Winkel:
+90
+30
+30
+30
+30
+Montageart:
+1
+alternative Montageart:
+nein
+Symmetrie:
+nein
+Ende

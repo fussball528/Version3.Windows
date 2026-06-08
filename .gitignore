@@ -1,0 +1,34 @@
+# Python
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ausgabedaten & Scans (zu groß für GitHub)
+GUI/
+ausgaben/
+temp/
+daten/
+3D-Scan/*
+!3D-Scan/gui/
+!3D-Scan/Querrschnitt_Stack.py
+3D-Scan/gui/*
+!3D-Scan/gui/*.py
+archiv/
+ki_Training/
+
+# Backups
+Windows_Projektordner/
+Windows_Projektordner_20260517/
+Windows_Projektordner_20260517.zip
+
+# Claude Code (IDE-Konfiguration, nicht projektrelevant)
+.claude/
+
+# Zugangsdaten – NIEMALS einchecken
+email_download_automation/config.yaml
+
+# Sonstiges
+.DS_Store
+*.log

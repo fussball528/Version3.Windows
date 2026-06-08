@@ -1,0 +1,14 @@
+# Windows-Anforderungen fuer GUI_Fusion_PolygonFirst
+# Installieren mit: pip install -r requirements_windows.txt
+
+numpy
+matplotlib
+pillow
+ezdxf
+shapely
+cadquery
+meshio
+customtkinter
+CTkMessagebox
+opencv-python
+scipy

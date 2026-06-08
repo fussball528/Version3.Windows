@@ -1,0 +1,17 @@
+Laser-Laengen:
+0
+0
+0
+Laengen:
+0
+0
+Winkel:
+0
+0
+Montageart:
+1
+alternative Montageart:
+nein
+Symmetrie:
+ja
+Ende

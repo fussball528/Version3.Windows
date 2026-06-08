@@ -1,0 +1,39 @@
+{
+  "source_mesh_path": "/Users/jonahhoke/Resilio Sync/Akku_Safe (2)/kattfix-Modelle/kattfix_220/3DModel.obj",
+  "dxf_mean_path": "/Users/jonahhoke/Resilio Sync/Akku_Safe (2)/kattfix-Modelle/kattfix_220/kattfix_220/kattfix_220_querschnitt.dxf",
+  "dxf_stack_path": "/Users/jonahhoke/Resilio Sync/Akku_Safe (2)/kattfix-Modelle/kattfix_220/kattfix_220/kattfix_220_querschnitt_stack.dxf",
+  "png_path": "/Users/jonahhoke/Resilio Sync/Akku_Safe (2)/kattfix-Modelle/kattfix_220/kattfix_220/kattfix_220_querschnitt.png",
+  "montageart": "2",
+  "lock_side_point_aligned": [
+    1.9491764500872506,
+    50.37068128441016
+  ],
+  "mossgummi_points_aligned": [
+    [
+      54.887560139941236,
+      -17.287774517008415
+    ],
+    [
+      -55.993214581808196,
+      -14.620674013215883
+    ]
+  ],
+  "kante_points_aligned": [
+    [
+      -51.57831830695974,
+      22.196648518921545
+    ],
+    [
+      -55.289202908043514,
+      -17.78626280363788
+    ],
+    [
+      -29.8651489560705,
+      45.91923682864244
+    ],
+    [
+      -26.89143103042252,
+      -46.90795379822291
+    ]
+  ]
+}
