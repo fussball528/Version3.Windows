@@ -5881,6 +5881,36 @@ def _find_ccx() -> str | None:
     return None
 
 
+_FRD_FLOAT_RE = re.compile(r"[+-]?(?:\d+\.\d*|\.\d+|\d+)(?:[Ee][+-]\d{3})?")
+
+
+def _parse_frd_node_values(line: str, min_values: int = 3) -> tuple[int, list[float]] | None:
+    """Parse a CalculiX FRD node data row.
+
+    FRD rows often glue the node id to a negative value, e.g.
+    ``-1        26-4.94038E+001...``.  The node id field is fixed-width,
+    but the numeric fields after it are safer to parse with a float regex.
+    """
+    if not line.lstrip().startswith("-1"):
+        return None
+    try:
+        nid = int(line[3:13])
+        rest = line[13:]
+    except Exception:
+        parts = line.strip().split(maxsplit=2)
+        if len(parts) < 3:
+            return None
+        try:
+            nid = int(parts[1])
+        except Exception:
+            return None
+        rest = parts[2]
+    nums = [float(m.group(0)) for m in _FRD_FLOAT_RE.finditer(rest)]
+    if len(nums) < min_values:
+        return None
+    return nid, nums
+
+
 def _read_frd_displacements(frd_path: Path) -> dict[int, tuple[float, float, float]]:
     """Liest grob die Verschiebungen (U) aus einer CalculiX .frd."""
     disp: dict[int, tuple[float, float, float]] = {}
@@ -5901,20 +5931,13 @@ def _read_frd_displacements(frd_path: Path) -> dict[int, tuple[float, float, flo
                     continue
                 if in_disp and s.startswith("-1"):
                     try:
-                        # FRD uses fixed-width fields; node id may be glued to first value
-                        if len(line) >= 49:
-                            nid = int(line[3:13])
-                            ux = float(line[13:25])
-                            uy = float(line[25:37])
-                            uz = float(line[37:49])
-                        else:
-                            parts = s.split()
-                            if len(parts) < 4:
-                                continue
-                            nid = int(parts[1])
-                            ux = float(parts[2])
-                            uy = float(parts[3])
-                            uz = float(parts[4]) if len(parts) >= 5 else 0.0
+                        parsed = _parse_frd_node_values(line, min_values=3)
+                        if parsed is None:
+                            continue
+                        nid, nums = parsed
+                        ux = nums[0]
+                        uy = nums[1]
+                        uz = nums[2]
                         disp[nid] = (ux, uy, uz)
                     except Exception:
                         continue
